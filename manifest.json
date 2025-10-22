@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Carbon Tracker",
+  "version": "1.0.0",
+  "description": "Track the environmental impact of your Gemini AI queries",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "css": ["widget.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

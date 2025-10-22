@@ -1,0 +1,166 @@
+/* Carbon Tracker Widget Styles */
+
+#carbon-tracker-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  z-index: 999999;
+  transition: background-color 0.5s ease, transform 0.3s ease;
+  cursor: grab;
+  backdrop-filter: blur(10px);
+}
+
+/* Color variations */
+#carbon-tracker-widget.color-green {
+  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+  color: #ffffff;
+}
+
+#carbon-tracker-widget.color-yellow {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  color: #1f2937;
+}
+
+#carbon-tracker-widget.color-orange {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  color: #ffffff;
+}
+
+#carbon-tracker-widget.color-red {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  color: #ffffff;
+}
+
+#carbon-tracker-widget.color-maroon {
+  background: linear-gradient(135deg, #7f1d1d 0%, #5f1515 100%);
+  color: #ffffff;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+#carbon-tracker-widget.pulse {
+  animation: pulse 0.6s ease-in-out;
+}
+
+/* Widget header */
+.widget-header {
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: grab;
+  user-select: none;
+}
+
+.widget-header:active {
+  cursor: grabbing;
+}
+
+.widget-icon {
+  font-size: 24px;
+}
+
+.widget-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Widget content */
+.widget-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.impact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.impact-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.impact-icon {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+}
+
+.impact-value {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+}
+
+/* Widget footer */
+.widget-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.query-count {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.reset-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: inherit;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.reset-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.reset-btn:active {
+  transform: translateY(0);
+}
+
+/* Text color adjustments for yellow background */
+#carbon-tracker-widget.color-yellow .widget-header,
+#carbon-tracker-widget.color-yellow .widget-content,
+#carbon-tracker-widget.color-yellow .widget-footer {
+  color: #1f2937;
+}
+
+#carbon-tracker-widget.color-yellow .reset-btn {
+  background: rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+#carbon-tracker-widget.color-yellow .reset-btn:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
